@@ -1,0 +1,64 @@
+# .NET MAUI / Visual Studio GitIgnore
+
+## Ignore Visual Studio user-specific files
+*.rsuser
+*.suo
+*.user
+*.userosscache
+*.sln.docstates
+
+## Build results
+[Bb]in/
+[Oo]bj/
+[Ll]og/
+[Dd]ebug/
+[Rr]elease/
+x64/
+x86/
+[Aa][Rr][Mm]/
+[Aa][Rr][Mm]64/
+bld/
+[Bb]uild/
+*.cache
+*.dll
+*.exe
+*.appx
+*.appxupload
+*.appxbundle
+*.msix
+*.msixupload
+*.msixbundle
+
+## Visual Studio cache
+.vs/
+
+## Device / Emulator build outputs
+*.apk
+*.aab
+*.ipa
+
+## DotNet MAUI generated folders
+Platforms/**/bin/
+Platforms/**/obj/
+
+## NuGet packages
+*.nupkg
+*.snupkg
+packages/
+*.nuspec
+project.lock.json
+project.fragment.lock.json
+artifacts/
+
+## Others
+*.dbmdl
+*.bak
+*.log
+*.pdb
+*.mdb
+*.jfm
+*.tlog
+*.lastcodeanalysissucceeded
+*.tmp
+*.svclog
+*.userprefs

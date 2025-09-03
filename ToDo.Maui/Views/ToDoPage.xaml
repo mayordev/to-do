@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="ToDo.Maui.Views.ToDoPage"
+             Title="ToDoPage">
+    <Grid 
+        Padding="10"
+        RowDefinitions="Auto, *, Auto">
+
+        <!--  Search Bar (Row 0) -->
+        <SearchBar 
+            Grid.Row="0"
+            x:Name="searchBar"
+            Placeholder="Search tasks..."
+            TextChanged="searchBar_TextChanged"/>
+
+        <!--  To-Do List (Row 1) -->
+        <CollectionView Grid.Row="1" x:Name="collectionToDo"
+                SelectionMode="None">
+            <CollectionView.ItemTemplate>
+                <DataTemplate>
+                    <SwipeView>
+                        <SwipeView.RightItems>
+                            <SwipeItems>
+                                <SwipeItem Text="Delete"
+                                   BackgroundColor="Red"
+                                   CommandParameter="{Binding ToDoId}"
+                                   Invoked="OnDeleteClicked" />
+                            </SwipeItems>
+                        </SwipeView.RightItems>
+
+                        <!-- Wrap the row in a TapGestureRecognizer -->
+                        <Grid Padding="10" ColumnDefinitions="Auto,*">
+                            <CheckBox IsChecked="{Binding IsCompleted}" 
+                                CheckedChanged="OnCompletedChanged"
+                                VerticalOptions="Center" />
+                            
+                            <Label Text="{Binding Title}" Grid.Column="1" VerticalOptions="Center" />
+
+                            <Grid.GestureRecognizers>
+                                <TapGestureRecognizer Tapped="OnTodoTapped" />
+                            </Grid.GestureRecognizers>
+                        </Grid>
+                    </SwipeView>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+        </CollectionView>
+
+
+        <!--  Add Button (Row 2) -->
+        <Button 
+            Grid.Row="2"
+            Text="Add To-Do"
+            x:Name="btnAdd"
+            HorizontalOptions="Fill"
+            VerticalOptions="End"
+            Clicked="btnAdd_Clicked" /> 
+    </Grid>
+</ContentPage>

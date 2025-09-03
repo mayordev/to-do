@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<Shell
+    x:Class="ToDo.Maui.AppShell"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:local="clr-namespace:ToDo.Maui"
+    xmlns:views="clr-namespace:ToDo.Maui.Views"
+    Title="ToDo.Maui">
+
+    <!-- Root of the app -->
+    <TabBar>
+        <!-- Give the root a route name so you can reference it if needed -->
+        <ShellContent
+            Route="ToDoPage"
+            Title="Home"
+            ContentTemplate="{DataTemplate views:ToDoPage}" />
+    </TabBar>
+</Shell>
